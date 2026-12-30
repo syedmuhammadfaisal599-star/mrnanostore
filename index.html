@@ -1,147 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mr Nano Store | Gaming Accessories</title>
+<title>Mr Nano Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#090d18;
- color:white;
-}
-header{
- padding:22px 18px;
- background:#111827;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:23px;font-weight:bold;color:#54a6ff}
-.hero{
- text-align:center;
- padding:65px 20px;
- background:linear-gradient(135deg,#101d3b,#172b50);
-}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero p{color:#cbd5e1;line-height:1.7}
-.btn{
- display:inline-block;
- background:#16c76a;
- color:white;
- padding:14px 22px;
- border-radius:9px;
- text-decoration:none;
- font-weight:bold;
- margin-top:15px;
-}
-section{padding:35px 18px;text-align:center}
-.products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.product{
- background:#151d2d;
- border:1px solid #28364b;
- border-radius:12px;
- padding:22px 10px;
-}
-.product .emoji{font-size:40px}
-.product h3{font-size:16px}
-.product p{font-size:13px;color:#aab6c8}
-.order{
- color:#55a5ff;
- text-decoration:none;
- font-weight:bold;
-}
-.notice{
- background:#342718;
- border:1px solid #d89b36;
- padding:22px;
- border-radius:12px;
- line-height:1.7;
-}
-footer{
- background:#111827;
- padding:25px;
- text-align:center;
- color:#aab6c8;
-}
+body{margin:0;background:#090d16;color:white;font-family:Arial,sans-serif}
+header{background:#111a2a;padding:22px;text-align:center;border-bottom:2px solid #00e5a0}
+header h1{margin:0;color:#00e5a0;font-size:30px}
+header p{color:#bbb}
+nav{text-align:center;padding:15px}
+button{background:#00d99a;color:#07130f;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#00ffb3}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#182235;color:white;border:1px solid #34445c;border-radius:7px}
+.container{max-width:1000px;margin:auto;padding:18px}
+.hero{text-align:center;padding:35px 10px}
+.hero h2{font-size:30px;color:#00e5a0}
+.notice{background:#182235;padding:15px;border-radius:10px;text-align:center;margin:15px 0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#141e30;border:1px solid #283951;border-radius:12px;padding:14px}
+.card img{width:100%;height:180px;object-fit:contain;background:#0b1220;border-radius:8px}
+.price{color:#00e5a0;font-size:22px;font-weight:bold}
+#admin{display:none;background:#111a2a;padding:18px;border-radius:12px;margin-top:25px}
+footer{text-align:center;padding:25px;color:#aaa}
+.small{color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">MR NANO STORE</div>
-<div>🎮 Gaming Store</div>
+<h1>MR NANO STORE</h1>
+<p>Gaming Accessories & Mobile Accessories</p>
 </header>
 
-<div class="hero">
-<h1>Welcome to Mr Nano Store</h1>
-<p>Your Trusted Gaming Accessories Store</p>
-<p>Quality Gaming Accessories at Great Prices.</p>
-<a class="btn" href="https://wa.me/923108217510">
-ORDER ON WHATSAPP
-</a>
-</div>
+<nav>
+<a href="#home"><button>Home</button></a>
+<a href="#products"><button>Products</button></a>
+<button onclick="showAdmin()">Admin Panel</button>
+</nav>
 
-<section>
-<h2>Our Categories</h2>
-<div class="products">
-
-<div class="product">
-<div class="emoji">🎮</div>
-<h3>Gaming Accessories</h3>
-<p>Accessories for gamers</p>
-<a class="order" href="https://wa.me/923108217510">Order Now</a>
-</div>
-
-<div class="product">
-<div class="emoji">📱</div>
-<h3>Mobile Accessories</h3>
-<p>Mobile gaming essentials</p>
-<a class="order" href="https://wa.me/923108217510">Order Now</a>
-</div>
-
-<div class="product">
-<div class="emoji">❄️</div>
-<h3>Phone Coolers</h3>
-<p>Cooling accessories</p>
-<a class="order" href="https://wa.me/923108217510">Order Now</a>
-</div>
-
-<div class="product">
-<div class="emoji">🎧</div>
-<h3>Gaming Earbuds</h3>
-<p>Audio accessories</p>
-<a class="order" href="https://wa.me/923108217510">Order Now</a>
-</div>
-
-</div>
+<div class="container">
+<section id="home" class="hero">
+<h2>Level Up Your Gaming!</h2>
+<p>Best Gaming & Mobile Accessories in Pakistan</p>
+<button onclick="window.open('https://wa.me/923108217510')">Contact on WhatsApp</button>
 </section>
 
-<section>
 <div class="notice">
-<h2>📢 Important Order Policy</h2>
-<p>All orders require an advance payment of <b>Rs. 500</b> before dispatch.</p>
-<p>The remaining payment can be made according to the order's agreed payment method.</p>
+<strong>Delivery Available All Over Pakistan</strong>
+<p>Rs. 500 advance payment is required before dispatch for every order.</p>
+</div>
+
+<h2 id="products">Our Products</h2>
+<div id="productList" class="products">
+<p>Loading products...</p>
+</div>
+
+<section id="admin">
+<h2>Admin Panel</h2>
+<div id="loginArea">
+<p>Admin Login</p>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="manageArea" style="display:none">
+<h3>Add / Edit Product</h3>
+<input id="productId" type="hidden">
+<input id="productName" placeholder="Product name">
+<input id="productPrice" type="number" placeholder="Price in PKR">
+<input id="productImage" placeholder="Product image URL">
+<textarea id="productDescription" placeholder="Product description"></textarea>
+<button onclick="saveProduct()">Save Product</button>
+<button onclick="clearForm()">Clear</button>
+<button onclick="logout()">Logout</button>
+<p id="adminMessage"></p>
 </div>
 </section>
-
-<section>
-<h2>Delivery Across Pakistan 🇵🇰</h2>
-<p>We deliver gaming accessories all over Pakistan.</p>
-<a class="btn" href="https://wa.me/923108217510">Contact Us on WhatsApp</a>
-</section>
+</div>
 
 <footer>
-<h3>MR NANO STORE</h3>
-<p>Thank you for shopping with us!</p>
 <p>© 2026 Mr Nano Store</p>
+<p>Gaming Accessories | Mobile Accessories</p>
 </footer>
 
+<script>
+const SUPABASE_URL = "https://txolzecxwqmiozqlybcz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VCCAHtarEklBYdXAyIfj-A_sUVFkUbW";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function loadProducts(){
+ const list=document.getElementById("productList");
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){list.innerHTML="<p>Products load nahi ho sake. Database settings check karein.</p>";return;}
+ if(!data.length){list.innerHTML="<p>Abhi koi product available nahi.</p>";return;}
+ list.innerHTML=data.map(p=>`
+ <div class="card">
+ ${p.image_url?`<img src="${escapeHTML(p.image_url)}" alt="Product">`:""}
+ <h3>${escapeHTML(p.name)}</h3>
+ <p class="price">Rs. ${Number(p.price).toLocaleString("en-PK")}</p>
+ <p>${escapeHTML(p.description||"")}</p>
+ <button onclick="orderProduct('${encodeURIComponent(p.name)}','${p.price}')">Order on WhatsApp</button>
+ <div class="adminActions" style="display:none">
+ <button onclick="editProduct(${p.id},'${encodeURIComponent(p.name)}','${p.price}','${encodeURIComponent(p.image_url||"")}','${encodeURIComponent(p.description||"")}')">Edit</button>
+ <button onclick="deleteProduct(${p.id})">Delete</button>
+ </div>
+ </div>`).join("");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function orderProduct(name,price){
+ const msg=`Assalamualaikum! I want to order: ${decodeURIComponent(name)}. Price: Rs. ${price}.`;
+ window.open("https://wa.me/923108217510?text="+encodeURIComponent(msg),"_blank");
+}
+
+function showAdmin(){
+ document.getElementById("admin").style.display="block";
+ document.getElementById("admin").scrollIntoView({behavior:"smooth"});
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){alert("Login failed: "+error.message);return;}
+ await checkLogin();
+}
+
+async function checkLogin(){
+ const {data}=await db.auth.getSession();
+ const loggedIn=!!data.session;
+ document.getElementById("loginArea").style.display=loggedIn?"none":"block";
+ document.getElementById("manageArea").style.display=loggedIn?"block":"none";
+ document.querySelectorAll(".adminActions").forEach(x=>x.style.display=loggedIn?"block":"none");
+}
+
+async function logout(){
+ await db.auth.signOut();
+ clearForm();
+ await checkLogin();
+ loadProducts();
+}
+
+async function saveProduct(){
+ const id=document.getElementById("productId").value;
+ const name=document.getElementById("productName").value.trim();
+ const price=Number(document.getElementById("productPrice").value);
+ const image_url=document.getElementById("productImage").value.trim();
+ const description=document.getElementById("productDescription").value.trim();
+ if(!name||!price){alert("Product name aur price likhein.");return;}
+ const item={name,price,image_url,description,stock:true};
+ let result;
+ if(id) result=await db.from("products").update(item).eq("id",id);
+ else result=await db.from("products").insert(item);
+ if(result.error){alert("Error: "+result.error.message);return;}
+ document.getElementById("adminMessage").innerText="Product saved successfully!";
+ clearForm();
+ loadProducts();
+}
+
+function editProduct(id,name,price,image,description){
+ document.getElementById("productId").value=id;
+ document.getElementById("productName").value=decodeURIComponent(name);
+ document.getElementById("productPrice").value=price;
+ document.getElementById("productImage").value=decodeURIComponent(image);
+ document.getElementById("productDescription").value=decodeURIComponent(description);
+ showAdmin();
+}
+
+async function deleteProduct(id){
+ if(!confirm("Is product ko delete karna hai?"))return;
+ const {error}=await db.from("products").delete().eq("id",id);
+ if(error){alert(error.message);return;}
+ loadProducts();
+}
+
+function clearForm(){
+ ["productId","productName","productPrice","productImage","productDescription"].forEach(id=>document.getElementById(id).value="");
+}
+
+db.auth.onAuthStateChange(()=>checkLogin());
+loadProducts();
+checkLogin();
+</script>
 </body>
 </html>
